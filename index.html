@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Современный конструктор сайтов | About, Portfolio, Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            padding: 30px 24px 60px;
+        }
+
+        /* Панель конструктора */
+        .builder-panel {
+            max-width: 1400px;
+            margin: 0 auto 35px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            padding: 24px 28px;
+            border: 1px solid #e6e0d8;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .page-selector {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+            color: #666;
+        }
+
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #e8e8e8;
+            border-color: #667eea;
+        }
+
+        .about-theme-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .about-theme-btn {
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #555;
+        }
+
+        .about-theme-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #4c51bf;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.25);
+        }
+
+        .about-theme-btn:hover:not(.active) {
+            background: #e8e8e8;
+        }
+
+        .template-selector {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .template-btn {
+            background: #f0ede8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #3a4f4a;
+        }
+
+        .template-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .template-btn:hover:not(.active) {
+            background: #e2dbd1;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .form-field input, .form-field textarea, .form-field select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 28px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #f0f0ff;
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        /* Превью сайта */
+        .preview-wrapper {
+            max-width: 1400px;
+            width: min(100%, 1400px);
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .website-preview {
+            background: white;
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 600px;
+            padding: 30px 28px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== ABOUT ME THEME ===== */
+        .theme-about .site-hero {
+            text-align: center;
+            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, #fef9f2 0%, #fef4e8 100%);
+            border-bottom: 1px solid #f0e2d4;
+        }
+
+        .theme-about .site-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .theme-about .site-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(120deg, #244b4b, #5e8b7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .theme-about .site-section {
+            padding: 50px 40px;
+            border-bottom: 1px solid #f0e6de;
+        }
+
+        .theme-about .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+            color: #2c5f6e;
+            border-left: 6px solid #7bbf9b;
+            padding-left: 20px;
+        }
+
+        .theme-about .two-columns {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .theme-about .info-card {
+            flex: 1;
+            background: #fefaf6;
+            padding: 28px;
+            border-radius: 28px;
+            border: 1px solid #efe2d6;
+        }
+
+        .theme-about .word-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .theme-about .tag {
+            background: #e9e1d8;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .theme-about .footer-site {
+            background: #f5f0ea;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.8rem;
+            color: #7c6e60;
+        }
+
+        .theme-about.theme-about-dark .site-hero {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            border-bottom: 1px solid #374151;
+        }
+
+        .theme-about.theme-about-dark .site-avatar {
+            border: 4px solid #fff;
+            box-shadow: 0 10px 25px rgba(255,255,255,0.12);
+        }
+
+        .theme-about.theme-about-dark .site-name {
+            background: none;
+            color: #f8fafc;
+        }
+
+        .theme-about.theme-about-dark .site-section {
+            background: #111827;
+            border-bottom: 1px solid #374151;
+        }
+
+        .theme-about.theme-about-dark .section-title {
+            color: #60a5fa;
+            border-left: 6px solid #60a5fa;
+        }
+
+        .theme-about.theme-about-dark p {
+            color: #d1d5db;
+        }
+
+        .theme-about.theme-about-dark .footer-site {
+            background: #111827;
+            color: #94a3b8;
+            border-top: 1px solid #374151;
+        }
+
+        /* ===== PORTFOLIO THEME ===== */
+        .theme-portfolio {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .theme-portfolio .site-hero {
+            text-align: center;
+            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-bottom: 1px solid #0f3460;
+        }
+
+        .theme-portfolio .site-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #e94560;
+            box-shadow: 0 0 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .theme-portfolio .site-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #e94560, #f39c12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .theme-portfolio .site-section {
+            padding: 50px 40px;
+            border-bottom: 1px solid #0f3460;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .theme-portfolio .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            letter-spacing: -0.3px;
+            color: #00bcd4;
+            border-left: 6px solid #e94560;
+            padding-left: 20px;
+        }
+
+        .theme-portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .theme-portfolio .project-card {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #e94560;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .theme-portfolio .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+            border-color: #f39c12;
+        }
+
+        .theme-portfolio .project-title {
+            color: #f39c12;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .theme-portfolio .project-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .theme-portfolio .footer-site {
+            background: #0f3460;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.8rem;
+            color: #00bcd4;
+        }
+
+        /* ===== BLOG THEME ===== */
+        .theme-blog {
+            background: #fff;
+        }
+
+        .theme-blog .site-hero {
+            text-align: center;
+            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, #ffffff 0%, #f7f9fc 100%);
+            border-bottom: 2px solid #e8f4f8;
+        }
+
+        .theme-blog .site-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #667eea;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .theme-blog .site-name {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #1a202c;
+        }
+
+        .theme-blog .site-section {
+            padding: 50px 40px;
+            border-bottom: 1px solid #e8e8e8;
+            background: #fff;
+        }
+
+        .theme-blog .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+            color: #1a202c;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .theme-blog .blog-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .theme-blog .blog-card {
+            background: #f7f9fc;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            transition: 0.3s;
+        }
+
+        .theme-blog .blog-card:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+            transform: translateX(5px);
+        }
+
+        .theme-blog .blog-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .theme-blog .blog-meta {
+            font-size: 0.85rem;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .theme-blog .blog-content {
+            color: #4a5568;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .theme-blog .footer-site {
+            background: #f7f9fc;
+            text-align: center;
+            padding: 28px;
+            font-size: 0.8rem;
+            color: #667eea;
+            border-top: 2px solid #e8f4f8;
+        }
+
+        @media (max-width: 980px) {
+            .builder-panel {
+                padding: 24px;
+            }
+            .panel-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+            .panel-header > div {
+                width: 100%;
+            }
+            .page-selector,
+            .about-theme-row {
+                justify-content: space-between;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            .about-theme-row {
+                align-items: center;
+            }
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-buttons .btn {
+                width: 100%;
+            }
+            .form-field {
+                min-width: auto;
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .site-section {
+                padding: 30px 18px;
+            }
+            .site-name {
+                font-size: 2rem;
+            }
+            .two-columns {
+                flex-direction: column;
+            }
+            .theme-portfolio .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .builder-panel {
+                padding: 18px;
+            }
+            .panel-header {
+                gap: 14px;
+            }
+            .page-selector,
+            .about-theme-row {
+                gap: 10px;
+            }
+            .form-row {
+                gap: 14px;
+            }
+            .preview-wrapper {
+                border-radius: 24px;
+            }
+            .website-preview {
+                padding: 22px 18px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="builder-panel">
+    <div class="panel-header">
+        <h1>🚀 Современный конструктор сайтов</h1>
+            <div>
+                <div class="page-selector">
+                    <button class="page-btn active" data-page="about">📖 About me</button>
+                    <button class="page-btn" data-page="portfolio">🎨 Portfolio</button>
+                    <button class="page-btn" data-page="blog">✍️ Blog</button>
+                </div>
+                <div class="about-theme-row" id="aboutThemeRow">
+                    <span style="font-weight:600; color:#4a5568;">Theme:</span>
+                    <button class="about-theme-btn active" data-theme="light">Light</button>
+                    <button class="about-theme-btn" data-theme="dark">Dark</button>
+                </div>
+            </div>
+        </div>
+
+    <!-- ABOUT ME FORM -->
+    <div class="form-section active" id="about-form">
+        <div class="form-row">
+            <div class="form-field">
+                <label>👤 Имя и фото</label>
+                <input type="text" id="aboutName" placeholder="Your name">
+            </div>
+            <div class="form-field">
+                <label>🖼️ URL фото (аватар)</label>
+                <input type="text" id="aboutAvatar" placeholder="https://...">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>📝 Let's Meet! (О себе: имя/возраст/национальность)</label>
+                <textarea rows="2" id="aboutSelf" placeholder="My name is... I am... years old. I am..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>👨‍👩‍👧 Bridging Generations (О семье)</label>
+                <textarea rows="2" id="aboutFamilyDesc" placeholder="I have a brother/sister... I have a dog/cat..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>😊 Personality Traits (Характер и внешность)</label>
+                <textarea rows="3" id="aboutPersonality" placeholder="I have dark/blonde hair. I am kind/friendly. I am..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>🌅 A Day in the Life (Мой день)</label>
+                <textarea rows="3" id="aboutDay" placeholder="I wake up at... I have breakfast... I study... I walk with friends..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>❤️ Your Lifestyle (Люблю / не люблю)</label>
+                <textarea rows="2" id="aboutLikes" placeholder="I love watching films. I enjoy reading. I don't like cooking."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>🍕 Can't Live Without It (Любимая еда)</label>
+                <textarea rows="2" id="aboutFood" placeholder="I love sushi, pizza and spaghetti. I enjoy..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>👕 Fashion Finds (Любимая одежда)</label>
+                <textarea rows="2" id="aboutClothes" placeholder="I wear jeans and sneakers. I don't like dresses. I prefer..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>📱 My Lovely Things (Без чего не представляю жизнь)</label>
+                <textarea rows="2" id="aboutCantLive" placeholder="I can't imagine my life without my cat/phone/laptop..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>💼 Key Concepts (Требования профессии)</label>
+                <textarea rows="2" id="aboutProfession" placeholder="I need to study hard. I should practice more. I must be..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-field">
+                <label>🏙️ My City (О своём городе)</label>
+                <textarea rows="2" id="aboutCity" placeholder="I live in... My city is beautiful. I love..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO FORM -->
+    <div class="form-section" id="portfolio-form">
+        <div class="form-row">
+            <div class="form-field">
+                <label>👤 Имя</label>
+                <input type="text" id="portfolioName" placeholder="Ваше имя">
+            </div>
+            <div class="form-field">
+                <label>💼 Ваша специальность</label>
+                <input type="text" id="portfolioProf" placeholder="Дизайнер, Разработчик...">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>🖼️ URL фото (аватар)</label>
+                <input type="text" id="portfolioAvatar" placeholder="https://...">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📝 Проект 1 (название)</label>
+                <input type="text" id="project1Name" placeholder="Название проекта">
+            </div>
+            <div class="form-field">
+                <label>📝 Проект 1 (описание)</label>
+                <textarea rows="2" id="project1Desc"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📝 Проект 2 (название)</label>
+                <input type="text" id="project2Name" placeholder="Название проекта">
+            </div>
+            <div class="form-field">
+                <label>📝 Проект 2 (описание)</label>
+                <textarea rows="2" id="project2Desc"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📝 Проект 3 (название)</label>
+                <input type="text" id="project3Name" placeholder="Название проекта">
+            </div>
+            <div class="form-field">
+                <label>📝 Проект 3 (описание)</label>
+                <textarea rows="2" id="project3Desc"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG FORM -->
+    <div class="form-section" id="blog-form">
+        <div class="form-row">
+            <div class="form-field">
+                <label>👤 Имя автора</label>
+                <input type="text" id="blogAuthor" placeholder="Ваше имя">
+            </div>
+            <div class="form-field">
+                <label>💬 Тема блога</label>
+                <input type="text" id="blogTheme" placeholder="О чём ваш блог?">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>🖼️ URL фото (аватар)</label>
+                <input type="text" id="blogAvatar" placeholder="https://...">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📄 Статья 1 (заголовок)</label>
+                <input type="text" id="post1Title" placeholder="Заголовок">
+            </div>
+            <div class="form-field">
+                <label>📄 Статья 1 (дата)</label>
+                <input type="text" id="post1Date" placeholder="10 мая 2026">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📄 Статья 1 (содержание)</label>
+                <textarea rows="2" id="post1Content"></textarea>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📄 Статья 2 (заголовок)</label>
+                <input type="text" id="post2Title" placeholder="Заголовок">
+            </div>
+            <div class="form-field">
+                <label>📄 Статья 2 (дата)</label>
+                <input type="text" id="post2Date" placeholder="08 мая 2026">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-field">
+                <label>📄 Статья 2 (содержание)</label>
+                <textarea rows="2" id="post2Content"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn btn-outline" id="resetBtn">⟳ Сброс</button>
+        <button class="btn btn-primary" id="updateBtn">⚡ Обновить сайт</button>
+        <button class="btn btn-download" id="downloadBtn">💾 Скачать (.html)</button>
+    </div>
+</div>
+
+<div class="preview-wrapper">
+    <div class="website-preview" id="sitePreview">
+        <!-- Динамический рендер через JS -->
+    </div>
+</div>
+
+<script>
+    // ============ PAGE STATE ============
+    let currentPage = 'about';
+    let aboutTheme = 'light';
+
+    // ============ DOM ELEMENTS ============
+    
+    // About inputs
+    const aboutName = document.getElementById('aboutName');
+    const aboutThemeRow = document.getElementById('aboutThemeRow');
+    const aboutThemeButtons = document.querySelectorAll('.about-theme-btn');
+    const aboutAvatar = document.getElementById('aboutAvatar');
+    const aboutSelf = document.getElementById('aboutSelf');
+    const aboutFamilyDesc = document.getElementById('aboutFamilyDesc');
+    const aboutPersonality = document.getElementById('aboutPersonality');
+    const aboutDay = document.getElementById('aboutDay');
+    const aboutLikes = document.getElementById('aboutLikes');
+    const aboutFood = document.getElementById('aboutFood');
+    const aboutClothes = document.getElementById('aboutClothes');
+    const aboutCantLive = document.getElementById('aboutCantLive');
+    const aboutProfession = document.getElementById('aboutProfession');
+    const aboutCity = document.getElementById('aboutCity');
+
+    // Portfolio inputs
+    const portfolioName = document.getElementById('portfolioName');
+    const portfolioProf = document.getElementById('portfolioProf');
+    const portfolioAvatar = document.getElementById('portfolioAvatar');
+    const project1Name = document.getElementById('project1Name');
+    const project1Desc = document.getElementById('project1Desc');
+    const project2Name = document.getElementById('project2Name');
+    const project2Desc = document.getElementById('project2Desc');
+    const project3Name = document.getElementById('project3Name');
+    const project3Desc = document.getElementById('project3Desc');
+
+    // Blog inputs
+    const blogAuthor = document.getElementById('blogAuthor');
+    const blogTheme = document.getElementById('blogTheme');
+    const blogAvatar = document.getElementById('blogAvatar');
+    const post1Title = document.getElementById('post1Title');
+    const post1Date = document.getElementById('post1Date');
+    const post1Content = document.getElementById('post1Content');
+    const post2Title = document.getElementById('post2Title');
+    const post2Date = document.getElementById('post2Date');
+    const post2Content = document.getElementById('post2Content');
+
+    const updateBtn = document.getElementById('updateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const sitePreview = document.getElementById('sitePreview');
+
+    // ============ PAGE SWITCHING ============
+    document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentPage = btn.dataset.page;
+            
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(currentPage + '-form').classList.add('active');
+            
+            updateAboutThemeControls();
+            loadDefaults();
+            updatePreview();
+        });
+    });
+
+    aboutThemeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            aboutTheme = btn.dataset.theme;
+            updateAboutThemeControls();
+            updatePreview();
+        });
+    });
+
+    function updateAboutThemeControls() {
+        if (currentPage === 'about') {
+            aboutThemeRow.classList.remove('hidden');
+        } else {
+            aboutThemeRow.classList.add('hidden');
+        }
+        aboutThemeButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.theme === aboutTheme);
+        });
+    }
+
+    // ============ UTILITY FUNCTIONS ============
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function getAvatarUrl(name) {
+        return `https://ui-avatars.com/api/?background=667eea&color=fff&name=${encodeURIComponent(name.charAt(0) || 'U')}&size=140`;
+    }
+
+    // ============ DEFAULT DATA ============
+    const defaults = {
+        about: {
+            name: 'Yrashka',
+            avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
+            self: 'My name is Yrashka I am 17 y.0, from Moscow.',
+            family: 'I have a mother.',
+            personality: 'I have dark hair and brown eyes. I am kind and friendly. I am creative and curious.',
+            day: 'I wake up at 6 am. I have breakfast .',
+            likes: 'I love listening to music 24/7.',
+            food: 'I love pizza and coffee too much. I enjoy sushi and pasta.',
+            clothes: 'I like modern style ',
+            cantLive: 'I cant image my life without my  laptop.',
+            profession: 'I wanna work at Freelance. I need to study hard. I should practice more.',
+            city: 'I live in Moscow.'
+        },
+        portfolio: {
+            name: 'Alexandra Design',
+            prof: '🎨 UI/UX Designer · Creative Professional',
+            avatar: 'https://randomuser.me/api/portraits/women/45.jpg',
+            projects: [
+                { name: 'Mobile App Redesign', desc: 'Complete UI overhaul for a major e-commerce platform' },
+                { name: 'Brand Identity System', desc: 'Logo, color palette, and design guidelines for startup' },
+                { name: 'Web Dashboard', desc: 'Data visualization and analytics platform interface' }
+            ]
+        },
+        blog: {
+            author: 'Creative Thoughts',
+            theme: 'Design Tips & Inspiration',
+            avatar: 'https://randomuser.me/api/portraits/women/50.jpg',
+            posts: [
+                { title: 'The Art of Minimalism', date: '13 мая 2026', content: 'Discover how minimalism can transform your design work and make your message clearer.' },
+                { title: 'Color Psychology Basics', date: '10 мая 2026', content: 'Understanding how colors impact user emotions and behavior in your designs.' }
+            ]
+        }
+    };
+
+    function loadDefaults() {
+        if (currentPage === 'about') {
+            aboutName.value = defaults.about.name;
+            aboutAvatar.value = defaults.about.avatar;
+            aboutSelf.value = defaults.about.self;
+            aboutFamilyDesc.value = defaults.about.family;
+            aboutPersonality.value = defaults.about.personality;
+            aboutDay.value = defaults.about.day;
+            aboutLikes.value = defaults.about.likes;
+            aboutFood.value = defaults.about.food;
+            aboutClothes.value = defaults.about.clothes;
+            aboutCantLive.value = defaults.about.cantLive;
+            aboutProfession.value = defaults.about.profession;
+            aboutCity.value = defaults.about.city;
+        } else if (currentPage === 'portfolio') {
+            portfolioName.value = defaults.portfolio.name;
+            portfolioProf.value = defaults.portfolio.prof;
+            portfolioAvatar.value = defaults.portfolio.avatar;
+            defaults.portfolio.projects.forEach((p, i) => {
+                document.getElementById('project' + (i+1) + 'Name').value = p.name;
+                document.getElementById('project' + (i+1) + 'Desc').value = p.desc;
+            });
+        } else if (currentPage === 'blog') {
+            blogAuthor.value = defaults.blog.author;
+            blogTheme.value = defaults.blog.theme;
+            blogAvatar.value = defaults.blog.avatar;
+            blogAuthor.value = defaults.blog.author;
+            defaults.blog.posts.forEach((p, i) => {
+                document.getElementById('post' + (i+1) + 'Title').value = p.title;
+                document.getElementById('post' + (i+1) + 'Date').value = p.date;
+                document.getElementById('post' + (i+1) + 'Content').value = p.content;
+            });
+        }
+    }
+
+    // ============ RENDER FUNCTIONS ============
+    function renderAbout() {
+        const name = aboutName.value || 'Your Name';
+        const avatar = aboutAvatar.value || getAvatarUrl(name);
+        const self = aboutSelf.value || 'My name is...';
+        const family = aboutFamilyDesc.value || 'I have...';
+        const personality = aboutPersonality.value || 'I am...';
+        const day = aboutDay.value || 'I wake up...';
+        const likes = aboutLikes.value || 'I love...';
+        const food = aboutFood.value || 'I like...';
+        const clothes = aboutClothes.value || 'I wear...';
+        const cantLive = aboutCantLive.value || 'I can\'t live without...';
+        const profession = aboutProfession.value || 'I need to...';
+        const city = aboutCity.value || 'I live in...';
+
+        return `
+            <div class="theme-about theme-about-${aboutTheme}">
+                <div class="site-hero">
+                    <img class="site-avatar" src="${avatar}" alt="avatar" onerror="this.src='${getAvatarUrl(name)}'">
+                    <div class="site-name">${escapeHtml(name)}</div>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">📝 Let's Meet! (About Me)</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(self)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">👨‍👩‍👧 Bridging Generations (Family)</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(family)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">😊 Personality Traits</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(personality)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">🌅 A Day in the Life</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(day)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">❤️ Your Lifestyle</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(likes)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">🍕 Food Preferences</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(food)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">👕 Fashion Style</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(clothes)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">📱 My Must-Haves</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(cantLive)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">💼 My Profession</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(profession)}</p>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">🏙️ My City</div>
+                    <p style="line-height:1.6; color: #4a5568;">${escapeHtml(city)}</p>
+                </div>
+                <div class="footer-site">✨2026 For  Skillbox college</div>
+            </div>
+        `;
+    }
+
+    function renderPortfolio() {
+        const name = portfolioName.value || 'Your Name';
+        const prof = portfolioProf.value || 'Your specialty';
+        const avatar = portfolioAvatar.value || getAvatarUrl(name);
+        
+        const projects = [
+            { name: project1Name.value || 'Project 1', desc: project1Desc.value || 'Description...' },
+            { name: project2Name.value || 'Project 2', desc: project2Desc.value || 'Description...' },
+            { name: project3Name.value || 'Project 3', desc: project3Desc.value || 'Description...' }
+        ];
+
+        const projectCards = projects.map(p => `
+            <div class="project-card">
+                <div class="project-title">🎯 ${escapeHtml(p.name)}</div>
+                <div class="project-desc">${escapeHtml(p.desc)}</div>
+            </div>
+        `).join('');
+
+        return `
+            <div class="theme-portfolio">
+                <div class="site-hero">
+                    <img class="site-avatar" src="${avatar}" alt="avatar" onerror="this.src='${getAvatarUrl(name)}'">
+                    <div class="site-name">${escapeHtml(name)}</div>
+                    <div class="site-title">${escapeHtml(prof)}</div>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">💼 My Works</div>
+                    <div class="portfolio-grid">
+                        ${projectCards}
+                    </div>
+                </div>
+                <div class="footer-site">✨ Portfolio 2026 For  Skillbox college</div>
+            </div>
+        `;
+    }
+
+    function renderBlog() {
+        const author = blogAuthor.value || 'Your Name';
+        const theme = blogTheme.value || 'My Blog';
+        const avatar = blogAvatar.value || getAvatarUrl(author);
+        
+        const posts = [
+            { title: post1Title.value || 'Post 1', date: post1Date.value || '13 мая 2026', content: post1Content.value || 'Content...' },
+            { title: post2Title.value || 'Post 2', date: post2Date.value || '10 мая 2026', content: post2Content.value || 'Content...' }
+        ];
+
+        const postCards = posts.map(p => `
+            <div class="blog-card">
+                <div class="blog-title">${escapeHtml(p.title)}</div>
+                <div class="blog-meta">📅 ${escapeHtml(p.date)}</div>
+                <div class="blog-content">${escapeHtml(p.content)}</div>
+            </div>
+        `).join('');
+
+        return `
+            <div class="theme-blog">
+                <div class="site-hero">
+                    <img class="site-avatar" src="${avatar}" alt="avatar" onerror="this.src='${getAvatarUrl(author)}'">
+                    <div class="site-name">${escapeHtml(author)}</div>
+                    <div class="site-title">${escapeHtml(theme)}</div>
+                </div>
+                <div class="site-section">
+                    <div class="section-title">📝 Latest Posts</div>
+                    <div class="blog-posts">
+                        ${postCards}
+                    </div>
+                </div>
+                <div class="footer-site">✨ Blog2026 For  Skillbox college</div>
+            </div>
+        `;
+    }
+
+    function updatePreview() {
+        if (currentPage === 'about') {
+            sitePreview.innerHTML = renderAbout();
+        } else if (currentPage === 'portfolio') {
+            sitePreview.innerHTML = renderPortfolio();
+        } else if (currentPage === 'blog') {
+            sitePreview.innerHTML = renderBlog();
+        }
+    }
+
+    // ============ DOWNLOAD FUNCTION ============
+    function downloadSiteAsHtml() {
+        let content = '';
+        let title = '';
+
+        if (currentPage === 'about') {
+            content = renderAbout();
+            title = aboutName.value || 'My Website';
+        } else if (currentPage === 'portfolio') {
+            content = renderPortfolio();
+            title = portfolioName.value || 'Portfolio';
+        } else if (currentPage === 'blog') {
+            content = renderBlog();
+            title = blogAuthor.value || 'Blog';
+        }
+
+        const fullHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(title)}</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body { background: #f5f5f5; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .preview-wrapper { max-width: 1400px; margin: 0 auto; background: #fff; border-radius: 40px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        
+        /* About styles */
+        .theme-about .site-hero { text-align: center; padding: 60px 30px 50px; background: linear-gradient(135deg, #fef9f2 0%, #fef4e8 100%); border-bottom: 1px solid #f0e2d4; }
+        .theme-about .site-avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .theme-about .site-name { font-size: 2.5rem; font-weight: 800; background: linear-gradient(120deg, #244b4b, #5e8b7c); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .theme-about .site-section { padding: 50px 40px; border-bottom: 1px solid #f0e6de; }
+        .theme-about .section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 18px; color: #2c5f6e; border-left: 6px solid #7bbf9b; padding-left: 20px; }
+        .theme-about .footer-site { background: #f5f0ea; text-align: center; padding: 28px; font-size: 0.8rem; color: #7c6e60; }
+        .theme-about.theme-about-dark .site-hero { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border-bottom: 1px solid #374151; }
+        .theme-about.theme-about-dark .site-avatar { border: 4px solid #fff; box-shadow: 0 10px 25px rgba(255,255,255,0.12); }
+        .theme-about.theme-about-dark .site-name { background: none; color: #f8fafc; }
+        .theme-about.theme-about-dark .site-section { padding: 50px 40px; border-bottom: 1px solid #323f4b; background: #111827; }
+        .theme-about.theme-about-dark .section-title { color: #60a5fa; border-left: 6px solid #60a5fa; }
+        .theme-about.theme-about-dark p { color: #d1d5db; }
+        .theme-about.theme-about-dark .footer-site { background: #111827; color: #94a3b8; border-top: 1px solid #374151; }
+
+        /* Portfolio styles */
+        .theme-portfolio { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        .theme-portfolio .site-hero { text-align: center; padding: 60px 30px 50px; background: linear-gradient(135deg, #16213e 0%, #0f3460 100%); border-bottom: 1px solid #0f3460; }
+        .theme-portfolio .site-avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #e94560; box-shadow: 0 0 25px rgba(233, 69, 96, 0.4); }
+        .theme-portfolio .site-name { font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, #e94560, #f39c12); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .theme-portfolio .site-section { padding: 50px 40px; border-bottom: 1px solid #0f3460; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        .theme-portfolio .section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 28px; color: #00bcd4; border-left: 6px solid #e94560; padding-left: 20px; }
+        .theme-portfolio .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 20px; }
+        .theme-portfolio .project-card { background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%); padding: 25px; border-radius: 20px; border: 1px solid #e94560; }
+        .theme-portfolio .project-title { color: #f39c12; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+        .theme-portfolio .project-desc { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
+        .theme-portfolio .footer-site { background: #0f3460; text-align: center; padding: 28px; font-size: 0.8rem; color: #00bcd4; }
+
+        /* Blog styles */
+        .theme-blog { background: #fff; }
+        .theme-blog .site-hero { text-align: center; padding: 60px 30px 50px; background: linear-gradient(135deg, #ffffff 0%, #f7f9fc 100%); border-bottom: 2px solid #e8f4f8; }
+        .theme-blog .site-avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 4px solid #667eea; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2); }
+        .theme-blog .site-name { font-size: 2.5rem; font-weight: 800; color: #1a202c; }
+        .theme-blog .site-section { padding: 50px 40px; border-bottom: 1px solid #e8e8e8; background: #fff; }
+        .theme-blog .section-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 30px; color: #1a202c; }
+        .theme-blog .blog-posts { display: flex; flex-direction: column; gap: 30px; }
+        .theme-blog .blog-card { background: #f7f9fc; padding: 30px; border-radius: 15px; border-left: 4px solid #667eea; }
+        .theme-blog .blog-title { font-size: 1.4rem; font-weight: 700; color: #1a202c; margin-bottom: 10px; }
+        .theme-blog .blog-meta { font-size: 0.85rem; color: #667eea; margin-bottom: 15px; font-weight: 600; }
+        .theme-blog .blog-content { color: #4a5568; line-height: 1.7; font-size: 0.95rem; }
+        .theme-blog .footer-site { background: #f7f9fc; text-align: center; padding: 28px; font-size: 0.8rem; color: #667eea; border-top: 2px solid #e8f4f8; }
+
+        @media (max-width: 750px) {
+            .site-section { padding: 35px 20px !important; }
+            .site-name { font-size: 2rem !important; }
+            .portfolio-grid { grid-template-columns: 1fr !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="preview-wrapper">
+    ${content}
+</div>
+</body>
+</html>`;
+        
+        const blob = new Blob([fullHtml], { type: 'text/html' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = `website_${currentPage}_${Date.now()}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    // ============ EVENT LISTENERS ============
+    updateBtn.addEventListener('click', updatePreview);
+    resetBtn.addEventListener('click', loadDefaults);
+    downloadBtn.addEventListener('click', downloadSiteAsHtml);
+
+    // Auto-update on input
+    document.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', updatePreview);
+    });
+
+    // ============ INITIALIZATION ============
+    updateAboutThemeControls();
+    loadDefaults();
+    updatePreview();
+</script>
+</body>
+</html>
